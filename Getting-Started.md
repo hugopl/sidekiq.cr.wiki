@@ -32,12 +32,16 @@ module Sample
   class MyWorker
     include Sidekiq::Worker
 
-    def perform(x : Int64)
-      logger.info "hello!"
+    def perform(name: String, count : Int64)
+      count.times do
+        logger.info "hello, #{name}!"
+      end
     end
   end
 end
 ```
+
+Note the parameters to the `perform` method **must** be typed and a valid [JSON::Type](http://crystal-lang.org/api/JSON/Type.html).
 
 # Building the Binaries
 
@@ -59,7 +63,7 @@ end
 cli.run(server)
 ```
 
-You can build Sidekiq with `crystal build sidekiq.cr` and run `./sidekiq`.  It will print "hello!" up to 10x faster than Ruby, amazing!
+You can build Sidekiq with `crystal build sidekiq.cr` and run `./sidekiq`.  It will print "hello, world!" up to 10x faster than Ruby, amazing!
 
 ## The Web UI
 
@@ -107,13 +111,13 @@ pool = Sidekiq::Pool.new(
 Sidekiq::Client.default_context = Sidekiq::Client::Context.new(pool, Sidekiq::Logger.build)
 
 # Somewhere in your code:
-Sample::MyWorker.async.perform(10_i64)
+Sample::MyWorker.async.perform("world", 3_i64)
 
 # A lower-level, more dynamic API is also supported:
 job = Sidekiq::Job.new
 job.klass = "Sample::MyWorker"
 job.queue = "default"
-job.args = [1_i64] of JSON::Type
+job.args = ["world", 3_i64] of JSON::Type
 client = Sidekiq::Client.new
 jid = client.push(job)
 ```
