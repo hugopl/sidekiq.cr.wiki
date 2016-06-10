@@ -41,4 +41,21 @@ end
 
 # Build the Sidekiq binary
 
-With Crystal, you build and run a single binary with Sidekiq and all your worker code compiled into it.  There is a sample script in `examples/sidekiq.cr` which shows how to configure, register your workers and boot Sidekiq.
+With Crystal, you build and run a single binary with Sidekiq and all your worker code compiled into it.  Put this in `sidekiq.cr` and then build it with `crystal build sidekiq.cr`:
+
+```ruby
+require "sidekiq"
+require "sidekiq/cli"
+require "./src/sample"
+
+cli = Sidekiq::CLI.new
+server = cli.configure do |config|
+  config.redis = ConnectionPool(Redis).new(capacity: 30, timeout: 5.0) do
+    Redis.new(host: "localhost", port: 6379)
+  end
+end
+
+cli.run(server)
+```
+
+Now you can run `./sidekiq` and it will consume jobs from Redis.
