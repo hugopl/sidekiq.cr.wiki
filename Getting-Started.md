@@ -113,7 +113,7 @@ Sample::MyWorker.async.perform(10_i64)
 job = Sidekiq::Job.new
 job.klass = "Sample::MyWorker"
 job.queue = "default"
-job.args = [1_i64]
+job.args = [1_i64] of JSON::Type
 client = Sidekiq::Client.new
 jid = client.push(job)
 ```
