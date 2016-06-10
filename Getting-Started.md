@@ -5,7 +5,7 @@ Want to run some background jobs in Sidekiq.cr?  Let's get you started!
 Create a new Crystal application if necessary.
 
 ```
-crystal init app myapp
+crystal init app sample
 ```
 
 # Integrate into your App
@@ -20,6 +20,24 @@ dependencies:
 ```
 
 Run `shards update` to download the Sidekiq source.
+
+# Create your First Worker
+
+In `src/sample/workers.cr`:
+
+```ruby
+require "sidekiq"
+
+module Sample
+  class MyWorker
+    include Sidekiq::Worker
+
+    def perform(x : Int64)
+      logger.info "hello!"
+    end
+  end
+end
+```
 
 # Build the Sidekiq binary
 
