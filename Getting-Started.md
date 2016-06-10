@@ -39,7 +39,9 @@ module Sample
 end
 ```
 
-# Build the Sidekiq binary
+# Building the Binaries
+
+## The Worker Process
 
 With Crystal, you build and run a single binary with Sidekiq and all your worker code compiled into it.  Put this in `sidekiq.cr` and then run it with `crystal run sidekiq.cr`:
 
@@ -59,7 +61,7 @@ cli.run(server)
 
 You can build Sidekiq with `crystal build sidekiq.cr` and run `./sidekiq`.  It will print "hello!" up to 10x faster than Ruby, amazing!
 
-# Build the Web UI
+## The Web UI
 
 Sidekiq also offers a Web UI to monitor the cluster of Sidekiq processes using Redis.  Kemal is similar to Ruby's Sinatra library, you can configure it to enable HTTP Basic Authentication, enable SSL support, change the listening port from 3000, etc.  Put this in `web.cr`, build with `crystal build web.cr`.
 
@@ -89,3 +91,24 @@ Kemal.run
 ```
 
 Run `./web` and navigate to `http://localhost:3000`.
+
+## The Client App
+
+Your app must be creating jobs somewhere else, perhaps using a Rails app but you can absolutely create Sidekiq jobs within any Crystal process by initializing in the client API:
+
+
+```ruby
+require "sidekiq"
+
+pool = Sidekiq::Pool.new(
+  ConnectionPool(Redis).new(capacity: 3, timeout: 5.0) do
+    Redis.new(host: "localhost", port: 6379)
+  end
+)
+Sidekiq::Client.default_context = Sidekiq::Client::Context.new(pool, Sidekiq::Logger.build)
+
+# Somewhere in your code
+Sample::MyWorker.async.perform(10_i64)
+```
+
+**The Crystal and Ruby versions of Sidekiq should be 100% data compatible with each other.**  Crystal can push jobs for a Ruby process to consume, or vice versa.  The Crystal Web UI can monitor Ruby processes, or vice versa, etc.
