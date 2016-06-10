@@ -44,7 +44,6 @@ end
 With Crystal, you build and run a single binary with Sidekiq and all your worker code compiled into it.  Put this in `sidekiq.cr` and then run it with `crystal run sidekiq.cr`:
 
 ```ruby
-require "sidekiq"
 require "sidekiq/cli"
 require "./src/sample"
 
@@ -62,7 +61,7 @@ You can build Sidekiq with `crystal build sidekiq.cr` and run `./sidekiq`.  It w
 
 # Build the Web UI
 
-Sidekiq also offers a Web UI to monitor the cluster of Sidekiq processes using Redis.  Put this in `web.cr`, build with `crystal build web.cr`.
+Sidekiq also offers a Web UI to monitor the cluster of Sidekiq processes using Redis.  Kemal is similar to Ruby's Sinatra library, you can configure it to enable HTTP Basic Authentication, enable SSL support, change the listening port from 3000, etc.  Put this in `web.cr`, build with `crystal build web.cr`.
 
 ```ruby
 require "sidekiq/web"
