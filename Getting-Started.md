@@ -58,4 +58,4 @@ end
 cli.run(server)
 ```
 
-You can build Sidekiq with `crystal build sidekiq.cr` and run `./sidekiq`.  It will print "Hello!" up to 10x faster than Ruby, amazing!
+You can build Sidekiq with `crystal build sidekiq.cr` and run `./sidekiq`.  It will print "hello!" up to 10x faster than Ruby, amazing!
