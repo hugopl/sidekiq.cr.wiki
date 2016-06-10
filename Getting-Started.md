@@ -92,10 +92,9 @@ Kemal.run
 
 Run `./web` and navigate to `http://localhost:3000`.
 
-## The Client App
+# Create some Jobs
 
-Your app must be creating jobs somewhere else, perhaps using a Rails app but you can absolutely create Sidekiq jobs within any Crystal process by initializing in the client API:
-
+Your app must be creating jobs somewhere else, perhaps using a Rails app but you can absolutely create Sidekiq jobs within any Crystal process by initializing the client API and asynchronously invoking your Worker:
 
 ```ruby
 require "sidekiq"
@@ -107,8 +106,16 @@ pool = Sidekiq::Pool.new(
 )
 Sidekiq::Client.default_context = Sidekiq::Client::Context.new(pool, Sidekiq::Logger.build)
 
-# Somewhere in your code
+# Somewhere in your code:
 Sample::MyWorker.async.perform(10_i64)
+
+# A lower-level, more dynamic API is also supported:
+job = Sidekiq::Job.new
+job.klass = "Sample::MyWorker"
+job.queue = "default"
+job.args = [1_i64]
+client = Sidekiq::Client.new
+jid = client.push(job)
 ```
 
 **The Crystal and Ruby versions of Sidekiq should be 100% data compatible with each other.**  Crystal can push jobs for a Ruby process to consume, or vice versa.  The Crystal Web UI can monitor Ruby processes, or vice versa, etc.
