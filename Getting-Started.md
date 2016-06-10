@@ -41,7 +41,7 @@ end
 
 # Build the Sidekiq binary
 
-With Crystal, you build and run a single binary with Sidekiq and all your worker code compiled into it.  Put this in `sidekiq.cr` and then build it with `crystal build sidekiq.cr`:
+With Crystal, you build and run a single binary with Sidekiq and all your worker code compiled into it.  Put this in `sidekiq.cr` and then run it with `crystal run sidekiq.cr`:
 
 ```ruby
 require "sidekiq"
@@ -58,4 +58,4 @@ end
 cli.run(server)
 ```
 
-Now you can run `./sidekiq` and it will consume jobs from Redis.
+You can build Sidekiq with `crystal build sidekiq.cr` and run `./sidekiq`.  It will print "Hello!" up to 10x faster than Ruby, amazing!
