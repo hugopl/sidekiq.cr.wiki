@@ -62,7 +62,7 @@ You can build Sidekiq with `crystal build sidekiq.cr` and run `./sidekiq`.  It w
 
 # Build the Web UI
 
-Sidekiq also offers a Web UI to monitor the cluster of Sidekiq processes using Redis.  You build it too:
+Sidekiq also offers a Web UI to monitor the cluster of Sidekiq processes using Redis.  Put this in `web.cr`, build with `crystal build web.cr`.
 
 ```ruby
 require "sidekiq/web"
@@ -71,7 +71,7 @@ Kemal.config do |config|
   # To enable SSL termination:
   # ./web --ssl --ssl-key-file your_key_file --ssl-cert-file your_cert_file
   #
-  # For more options, including port:
+  # For more options, including changing the listening port:
   # ./web --help
   #
   # Basic authentication:
@@ -88,3 +88,5 @@ Sidekiq::Client.default_context = Sidekiq::Client::Context.new(pool, Sidekiq::Lo
 
 Kemal.run
 ```
+
+Run `./web` and navigate to `http://localhost:3000`.
