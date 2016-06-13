@@ -123,3 +123,7 @@ jid = client.push(job)
 ```
 
 **The Crystal and Ruby versions of Sidekiq should be 100% data compatible with each other.**  Crystal can push jobs for a Ruby process to consume, or vice versa.  The Crystal Web UI can monitor Ruby processes, or vice versa, etc.
+
+## A Word of Caution
+
+The Crystal APIs are still in flux.  This page will be updated as they change.
