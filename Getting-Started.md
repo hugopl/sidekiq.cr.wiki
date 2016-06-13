@@ -126,4 +126,4 @@ jid = client.push(job)
 
 ## A Word of Caution
 
-The Crystal APIs are still in flux.  This page will be updated as they change.
+The Sidekiq.cr APIs are still in flux.  This page will be updated as they change.
