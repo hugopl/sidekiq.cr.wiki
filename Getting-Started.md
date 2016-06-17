@@ -41,7 +41,7 @@ module Sample
 end
 ```
 
-Note the parameters to the `perform` method **must** be typed and a valid [JSON::Type](http://crystal-lang.org/api/JSON/Type.html).
+Note the parameters to the `perform` method **must** be explicitly typed.  Complex types should use `JSON.mapping` to marshal correctly.
 
 # Building the Binaries
 
@@ -117,7 +117,7 @@ Sample::MyWorker.async.perform("world", 3_i64)
 job = Sidekiq::Job.new
 job.klass = "Sample::MyWorker"
 job.queue = "default"
-job.args = ["world", 3_i64] of JSON::Type
+job.args = {"world", 3_i64}.to_json
 client = Sidekiq::Client.new
 jid = client.push(job)
 ```
