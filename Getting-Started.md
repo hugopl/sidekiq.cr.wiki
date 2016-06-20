@@ -1,5 +1,15 @@
 Want to run some background jobs in Sidekiq.cr?  Let's get you started!
 
+# Install the Dependencies
+
+You need Crystal and Redis:
+
+```
+brew update
+brew install crystal-lang
+brew install redis
+```
+
 # Create an App
 
 Create a new Crystal application if necessary.
