@@ -83,7 +83,7 @@ jid = client.push(job)
 
 # Building the Binaries
 
-## The Worker Process
+## The Sidekiq Process
 
 With Crystal, you build and run a single binary with Sidekiq and all your worker code compiled into it.  Put this in `sidekiq.cr` and then run it with `crystal run sidekiq.cr`:
 
