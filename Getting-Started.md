@@ -59,15 +59,12 @@ Your can create jobs using a Rails app or within any Crystal process by initiali
 
 ```ruby
 require "sidekiq"
+# This initializes the Client API with a default Redis connection to localhost:6379.
+# See the Customization page for how to point to a custom Redis location.
+Sidekiq::Client.default_context = Sidekiq::Client::Context.new
 
-pool = Sidekiq::Pool.new(
-  ConnectionPool(Redis).new(capacity: 3, timeout: 5.0) do
-    Redis.new(host: "localhost", port: 6379)
-  end
-)
-Sidekiq::Client.default_context = Sidekiq::Client::Context.new(pool, Sidekiq::Logger.build)
 
-# Somewhere in your code:
+# Now somewhere in your code you can create as many jobs as you want:
 Sample::MyWorker.async.perform("world", 3_i64)
 
 # A lower-level, more dynamic API is also supported:
@@ -93,9 +90,7 @@ require "./src/sample"
 
 cli = Sidekiq::CLI.new
 server = cli.configure do |config|
-  config.redis = ConnectionPool(Redis).new(capacity: 30, timeout: 5.0) do
-    Redis.new(host: "localhost", port: 6379)
-  end
+  # middleware can be added here, configure **must** be called but it doesn't have to do anything
 end
 
 cli.run(server)
@@ -122,18 +117,10 @@ Kemal.config do |config|
   # config.add_handler Kemal::Middleware::HTTPBasicAuth.new("username", "password")
 end
 
-pool = Sidekiq::Pool.new(
-  ConnectionPool(Redis).new(capacity: 3, timeout: 5.0) do
-    Redis.new(host: "localhost", port: 6379)
-  end
-)
-Sidekiq::Client.default_context = Sidekiq::Client::Context.new(pool, Sidekiq::Logger.build)
+# Exact same configuration for the Client API as above
+Sidekiq::Client.default_context = Sidekiq::Client::Context.new
 
 Kemal.run
 ```
 
 Run `./web` and navigate to `http://localhost:3000`.  The Busy tab should show the Sidekiq process we started in the previous section.
-
-## A Word of Caution
-
-The Sidekiq.cr APIs are still in flux.  This page will be updated as they change.
