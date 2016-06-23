@@ -60,7 +60,7 @@ Your can create jobs using a Rails app or within any Crystal process by initiali
 ```ruby
 require "sidekiq"
 # This initializes the Client API with a default Redis connection to localhost:6379.
-# See the Customization page for how to point to a custom Redis location.
+# See the Configuration page for how to point to a custom Redis location.
 Sidekiq::Client.default_context = Sidekiq::Client::Context.new
 
 
