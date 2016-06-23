@@ -90,7 +90,7 @@ require "./src/sample"
 
 cli = Sidekiq::CLI.new
 server = cli.configure do |config|
-  # middleware can be added here, configure **must** be called but it doesn't have to do anything
+  # middleware would be added here
 end
 
 cli.run(server)
