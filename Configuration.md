@@ -15,4 +15,4 @@ heroku config:set REDIS_PROVIDER=REDISTOGO_URL
 
 ## Logging Output
 
-Sidekiq.cr only logs to STDOUT by design.  You use [systemd](examples/sidekiq.service) or [upstart](examples/sidekiq.conf) to start the process; the init system provides tools to control log output, rotation, etc.
+Sidekiq.cr only logs to STDOUT by design.  You use [systemd](https://github.com/mperham/sidekiq.cr/blob/master/examples/sidekiq.service) or [upstart](TBD) to start the process; the init system provides tools to control log output, rotation, etc.
