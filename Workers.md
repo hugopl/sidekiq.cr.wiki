@@ -20,7 +20,7 @@ You'll get back a JID, a unique identifier for every job you create.
 
 # Configuration
 
-You can configure the properties of a job using `async`:
+You can configure the properties of a job using the block form of `async`:
 
 ```ruby
 jid = MyWorker.async do |job|
