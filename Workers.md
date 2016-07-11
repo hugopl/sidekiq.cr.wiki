@@ -17,3 +17,16 @@ jid = MyWorker.async.perform(123_i64, "hello@example.com")
 ```
 
 You'll get back a JID, a unique identifier for every job you create.
+
+# Configuration
+
+You can configure the properties of a job using `async`:
+
+```ruby
+jid = MyWorker.async do |job|
+  job.queue = "foo"
+  job.retry = false
+end.perform(123_i64, "hello@example.com")
+```
+
+Sidekiq.cr does not currently support Sidekiq.rb's `sidekiq_options` API, the dynamic nature of the keys and values are tough to support in Crystal, but help is welcome.
