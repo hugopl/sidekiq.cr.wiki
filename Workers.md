@@ -36,8 +36,7 @@ class MyWorker
     ...
   end
 end
-
-
+```
 
 ## Dynamically
 
