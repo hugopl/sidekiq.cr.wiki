@@ -20,7 +20,28 @@ You'll get back a JID, a unique identifier for every job you create.
 
 # Configuration
 
-You can configure the properties of a job using the block form of `async`:
+## Statically
+
+You can use `sidekiq_options` to declare custom options for each Worker.
+
+```ruby
+class MyWorker
+  include Sidekiq::Worker
+  sidekiq_options do |job|
+    job.queue = "foo"
+    job.retry = false
+  end
+
+  def perform(...)
+    ...
+  end
+end
+
+
+
+## Dynamically
+
+You can dynamically configure the properties of a job using the block form of `async`:
 
 ```ruby
 jid = MyWorker.async do |job|
@@ -28,5 +49,3 @@ jid = MyWorker.async do |job|
   job.retry = false
 end.perform(123_i64, "hello@example.com")
 ```
-
-Sidekiq.cr does not currently support Sidekiq.rb's `sidekiq_options` API, the dynamic nature of the keys and values are tough to support in Crystal, but help is welcome.
