@@ -96,7 +96,7 @@ end
 cli.run(server)
 ```
 
-You can build Sidekiq with `crystal compile --release sidekiq.cr` and run `./sidekiq`.  It should print "hello, world!" several times based on the job you created in the previous section.
+You can build Sidekiq with `crystal build --release sidekiq.cr` and run `./sidekiq`. It should print "hello, world!" several times based on the job you created in the previous section.
 
 ## The Web UI
 
