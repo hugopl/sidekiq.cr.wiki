@@ -29,7 +29,7 @@ dependencies:
     branch: master
 ```
 
-Run `shards update` to download the Sidekiq source.
+Run `shards update --ignore-crystal-version` to download the Sidekiq source.
 
 # Create your First Worker
 
