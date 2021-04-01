@@ -2,7 +2,7 @@ Want to run some background jobs in Sidekiq.cr?  Let's get you started!
 
 # Install the Dependencies
 
-You need Crystal > 0.18.2 and Redis > 2.8.  On Mac OSX:
+You need Crystal >= 1.0.0 and Redis > 2.8.  On Mac OSX:
 
 ```
 brew update
