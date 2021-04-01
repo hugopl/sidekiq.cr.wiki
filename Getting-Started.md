@@ -26,7 +26,6 @@ Pull in Sidekiq.cr as a dependency into your application in `shards.yml`:
 dependencies:
   sidekiq:
     github: mperham/sidekiq.cr
-    branch: master
 ```
 
 Run `shards update --ignore-crystal-version` to download the Sidekiq source.
