@@ -99,7 +99,7 @@ You can build Sidekiq with `crystal build --release sidekiq.cr` and run `./sidek
 
 ## The Web UI
 
-Sidekiq also offers a Web UI to monitor the cluster of Sidekiq processes using Redis.  Kemal is similar to Ruby's Sinatra library, you can configure it to enable HTTP Basic Authentication, enable SSL support, change the listening port from 3000, etc.  Put this in `web.cr`, build with `crystal compile --release web.cr`.
+Sidekiq also offers a Web UI to monitor the cluster of Sidekiq processes using Redis.  Kemal is similar to Ruby's Sinatra library, you can configure it to enable HTTP Basic Authentication, enable SSL support, change the listening port from 3000, etc.  Put this in `web.cr`, build with `crystal build --release web.cr`.
 
 ```ruby
 require "sidekiq/web"
